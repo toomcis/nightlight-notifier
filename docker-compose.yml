@@ -1,0 +1,12 @@
+services:
+  nightlight-notifier:
+    image: ghcr.io/toomcis/nightlight-notifier:latest
+    container_name: nightlight-notifier
+    restart: unless-stopped
+    volumes:
+      - ./data:/data
+      # Your ratings DB, mounted read-only - rebuild it with init_db.py and
+      # the container will pick up changes on the next poll, no restart needed.
+      - ./ratings.db:/data/ratings.db:ro
+    env_file:
+      - .env
